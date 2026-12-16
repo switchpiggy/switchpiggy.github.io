@@ -8,78 +8,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Empirical Likelihood, in Pictures — Alan</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
-
+  <link rel="stylesheet" href="latex/latex.css" />
   <link rel="stylesheet" href="style.css" />
 
   <!-- Math rendering (optional): write $inline$ or $$display$$ and MathJax renders it. Delete these two blocks to drop the dependency. -->
   <script>
-    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+      // Wait for the text font before typesetting: MathJax sizes the math to match the
+      // surrounding text, and would size it against the fallback font otherwise.
+      startup: {
+        pageReady() {
+          const font = document.fonts ? document.fonts.load('1em "Latin Modern"') : Promise.resolve();
+          return font.catch(() => {}).then(() => MathJax.startup.defaultPageReady());
+        }
+      }
+    };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 </head>
 
-<body>
-  <main>
-    <a class="back" href="blog.html">← writing</a>
+<body class="latex-dark-auto text-justify">
+  <nav class="back"><a href="blog.html">← writing</a></nav>
 
-    <div class="posthead">
-      <h1 class="name">Empirical Likelihood, in Pictures</h1>
-      <div class="date">July 2026</div>
+  <!-- Title block, as \maketitle would set it: title, then author and date -->
+  <header>
+    <h1>Empirical Likelihood, in Pictures</h1>
+    <p class="author">
+      Alan Xiao <br />
+      July 2026
+    </p>
+  </header>
+
+  <!-- ABSTRACT (optional): delete this block if the post doesn't need one -->
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      This is a template post — replace the body with your own. Everything below
+      is here to show you what the styles look like: prose, headings, inline and
+      display math, a definition, theorem and proof, sidenotes, code, and a
+      blockquote.
+    </p>
+  </div>
+
+  <main>
+  <article>
+    <h2>The one idea</h2>
+    <p>
+      Empirical likelihood replaces a parametric model with the nonparametric
+      family of distributions supported on the data. Given samples
+      $x_1,\dots,x_n$ and weights $w_i \ge 0$, we maximize the profile ratio
+    </p>
+
+    $$ R(\theta) \;=\; \max\left\{ \prod_{i=1}^{n} n\,w_i \;:\; \sum_i w_i = 1,\ \sum_i w_i\, g(x_i,\theta) = 0 \right\}. $$
+
+    <!-- SIDENOTE WITHOUT A NUMBER: a note in the right margin. Copy the label + input +
+         span together and give the "for" and "id" the same unique name. On a narrow
+         screen the note is hidden until the ⊕ is tapped. -->
+    <p>
+      The constraint $\sum_i w_i\, g(x_i,\theta)=0$ is where your estimating
+      equation lives.<label for="sn-weights" class="sidenote-toggle">&#8853;</label><input type="checkbox" id="sn-weights" class="sidenote-toggle" /><span class="sidenote">This is a sidenote without a number. Math works here too, e.g. $w_i = 1/n$ when nothing is constrained.</span>
+      Everything interesting is a consequence of how the
+      weights redistribute mass to satisfy it.
+    </p>
+
+    <!-- DEFINITION / THEOREM / LEMMA / PROOF: a <div> with that class. LaTeX.css adds
+         the bold "Theorem 1." label and the numbering; a proof gets "Proof." in front
+         and the end-of-proof square. -->
+    <div class="definition">
+      The <em>empirical likelihood ratio</em> at $\theta$ is the quantity
+      $R(\theta)$ above.
     </div>
 
-    <article>
-      <p>
-        This is a template post — replace the body with your own. Everything below
-        is here to show you what the styles look like: prose, headings, inline and
-        display math, code, and a blockquote.
-      </p>
+    <div class="theorem">
+      Let $x_1,\dots,x_n$ be i.i.d. with $\mathbb{E}\,g(x,\theta_0)=0$, and suppose
+      the covariance of $g(x,\theta_0)$ is finite with full rank $q$. Then, as
+      $n\to\infty$, the statistic $-2\log R(\theta_0)$ converges in distribution to
+      $\chi^2_q$, a chi-squared with $q$ degrees of freedom.
+    </div>
 
-      <h2>The one idea</h2>
-      <p>
-        Empirical likelihood replaces a parametric model with the nonparametric
-        family of distributions supported on the data. Given samples
-        $x_1,\dots,x_n$ and weights $w_i \ge 0$, we maximize the profile ratio
-      </p>
+    <div class="proof">
+      In outline: Lagrange multipliers give
+      $w_i = \frac{1}{n}\,\frac{1}{1+\lambda^\top g_i}$ with $g_i = g(x_i,\theta_0)$.
+      Expanding in $\lambda$ gives
+      $-2\log R(\theta_0) = n\,\bar g^\top S^{-1}\bar g + o_p(1)$, where $\bar g$ and
+      $S$ are the sample mean and covariance of the $g_i$, and the central limit
+      theorem finishes it.
+    </div>
 
-      $$ R(\theta) \;=\; \max\left\{ \prod_{i=1}^{n} n\,w_i \;:\; \sum_i w_i = 1,\ \sum_i w_i\, g(x_i,\theta) = 0 \right\}. $$
+    <h2>Why it shows up in TRUST</h2>
 
-      <p>
-        The constraint $\sum_i w_i\, g(x_i,\theta)=0$ is where your estimating
-        equation lives. Everything interesting is a consequence of how the
-        weights redistribute mass to satisfy it.
-      </p>
+    <!-- NUMBERED SIDENOTE: same pattern, but the label has the extra class
+         "sidenote-number" and nothing inside it. -->
+    <p>
+      Because $-2\log R(\theta)$ is asymptotically $\chi^2$,<label for="sn-owen" class="sidenote-toggle sidenote-number"></label><input type="checkbox" id="sn-owen" class="sidenote-toggle" /><span class="sidenote">This is a numbered sidenote: a footnote that sits beside the text. Here it would cite Owen (1988), the empirical-likelihood analogue of Wilks' theorem.</span>
+      you get confidence
+      regions with no variance estimate and no Gaussian assumption — which is
+      exactly what you want when the thing you're quantifying uncertainty over
+      is a neural network.
+    </p>
 
-      <h2>Why it shows up in TRUST</h2>
-      <p>
-        Because $-2\log R(\theta)$ is asymptotically $\chi^2$, you get confidence
-        regions with no variance estimate and no Gaussian assumption — which is
-        exactly what you want when the thing you're quantifying uncertainty over
-        is a neural network.
-      </p>
+    <blockquote>
+      The shape of the region is chosen by the data, not by you. That's the
+      selling point and the catch.
+    </blockquote>
 
-      <blockquote>
-        The shape of the region is chosen by the data, not by you. That's the
-        selling point and the catch.
-      </blockquote>
-
-      <h3>A snippet</h3>
-      <p>Inline <code>code</code> looks like this; a block looks like this:</p>
-      <pre><code>def el_ratio(g, theta):
+    <h3>A snippet</h3>
+    <p>Inline <code>code</code> looks like this; a block looks like this:</p>
+    <pre><code>def el_ratio(g, theta):
     # solve the dual for the Lagrange multiplier lambda
     lam = solve_dual(g, theta)
     w = 1.0 / (n * (1 + lam @ g))
     return np.prod(n * w)</code></pre>
 
-      <p>
-        To publish a new post: copy this file, rename it, change the title, date,
-        and body, then add a one-line entry on <a href="blog.html">the writing page</a>.
-      </p>
+    <p>
+      To publish a new post: copy this file, rename it, change the title, date,
+      and body, then add a one-line entry on <a href="blog.html">the writing page</a>.
+    </p>
 
-      <hr />
-    </article>
+    <hr />
+  </article>
   </main>
 
   <!-- Analytics: GoatCounter — see README -->

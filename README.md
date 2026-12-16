@@ -8,19 +8,23 @@ Static personal site for Alan Xiao, hosted on GitHub Pages.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Landing page (intro, current work, reading list, links) |
+| `index.html` | Landing page (intro, links, current work) |
 | `blog.html` | Writing index |
+| `reading.html` | Reading list: textbooks and articles |
 | `_post-template.html` | Template for new posts. Not served: GitHub Pages skips files that start with `_` |
-| `style.css` | All styling |
+| `latex/` | Unmodified copy of [LaTeX.css](https://latex.vercel.app/) v1.14.0 and its Latin Modern fonts (MIT licence). It gives the site its look; leave it as is |
+| `style.css` | The few site-specific styles, layered on top of LaTeX.css |
 
-No build step, no dependencies — just static HTML/CSS.
+No build step — just static HTML/CSS.
 
 ## Writing a post
 
 1. Copy `_post-template.html` to `post-<name>.html` (no leading underscore, or it
    will not be served).
 2. Edit the title, date and body. Math is LaTeX rendered by MathJax: `$...$`
-   inline, `$$...$$` for display equations.
+   inline, `$$...$$` for display equations. The template has commented examples
+   of the LaTeX.css blocks: an abstract, a definition, theorem and proof
+   (`<div class="theorem">` and so on, numbered automatically), and sidenotes.
 3. Add an entry for it on `blog.html` (there is a commented-out example block).
 4. Commit and push.
 

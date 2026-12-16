@@ -6,89 +6,87 @@
   <title>Alan</title>
   <meta name="description" content="Alan Xiao - math @ stanford" />
 
-  <!-- Fonts: swap these out (or delete and use system fonts) if you want zero dependencies -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
-
+  <!-- LaTeX.css does the look (Latin Modern type, centred title, headings);
+       style.css adds the few things particular to this site. -->
+  <link rel="stylesheet" href="latex/latex.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
-  <main>
-    <!-- ===== Intro ===== -->
-    <h1 class="name">Alan Xiao</h1>
+<!-- latex-dark-auto: dark colours when the visitor's system is in dark mode.
+     text-justify: justified paragraphs, as in a LaTeX document. -->
+<body class="latex-dark-auto text-justify">
+  <header>
+    <h1>Alan Xiao</h1>
+  </header>
 
-    <p class="lead">
-      Hi! I'm Alan. I research robotics and study math at Stanford. Talk to me about RL, control theory, or algebraic geometry/number theory!
-      <br />
-      <br />
-      In math as well as research, I enjoy teaching/learning with simple examples, motivations, and asking good questions. 
-      <br />
-      <br />
+  <main>
+  <article>
+    <!-- ===== Intro ===== -->
+    <p>
+      Hi! I'm Alan. I research robotics and study math at Stanford. Talk to me about RL, control, or algebraic geometry/number theory!
+    </p>
+
+    <p>
+      In math as well as research, I enjoy teaching/learning with simple examples, motivations, and asking good questions.
+    </p>
+
+    <p>
       When I'm not working, I like to take walks, play Valorant, and sidequest.
     </p>
 
-    <p class="aside">
+    <p>
       Feel free to reach out through email!
     </p>
 
-    <div class="contact">
+    <p>
       alan [at] stanford [dot] edu
-      <div class="links">
-        <!-- data-goatcounter-click makes each click show up as an event in the analytics dashboard -->
-        <a href="https://github.com/switchpiggy" data-goatcounter-click="ext-github">github</a> /
-        <a href="https://x.com/AlanXiao67" data-goatcounter-click="ext-x">x</a> /
-        <a href="https://www.linkedin.com/in/alan-xiao-08a256243/" data-goatcounter-click="ext-linkedin">linkedin</a> /
-        <a href="https://scholar.google.com/citations?user=o02o3QcAAAAJ&hl=en" data-goatcounter-click="ext-scholar">scholar</a> /
-        <a href="blog.html">writing</a>
-      </div>
-    </div>
+      <br />
+      <!-- data-goatcounter-click makes each click show up as an event in the analytics dashboard -->
+      <a href="https://github.com/switchpiggy" data-goatcounter-click="ext-github">github</a> /
+      <a href="https://x.com/AlanXiao67" data-goatcounter-click="ext-x">x</a> /
+      <a href="https://www.linkedin.com/in/alan-xiao-08a256243/" data-goatcounter-click="ext-linkedin">linkedin</a> /
+      <a href="https://scholar.google.com/citations?user=o02o3QcAAAAJ&hl=en" data-goatcounter-click="ext-scholar">scholar</a> /
+      <a href="blog.html">writing</a> /
+      <a href="reading.html">reading</a>
+    </p>
 
     <!-- pixel accent placeholder (replace with your own GIF) -->
-    <svg class="pixel" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="var(--accent)">
+    <svg class="pixel" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
       <rect x="3" y="0" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/>
       <rect x="0" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/>
       <rect x="3" y="3" width="2" height="2"/>
     </svg>
 
     <!-- ===== Research ===== -->
-    <h2 class="label">Currently Working On</h2>
+    <!-- One <p class="entry"> per project: the title, then the advisor/status line
+         in <span class="meta">, which is set in italics underneath. -->
+    <h2>Currently Working On</h2>
 
-    <div class="entry">
-      <div class="title">Scaling RL for General Robotics Policies</div>
-      <div class="meta">Advised by Luis Pabon, Rosario Scalise @ Stanford ASL</div>
-    </div>
+    <p class="entry">
+      Scaling RL for General Robotics Policies
+      <span class="meta">Advised by Luis Pabon, Rosario Scalise @ Stanford ASL</span>
+    </p>
 
-    <div class="entry">
-      <div class="title">Statistical Uncertainty Quantification</div>
-      <div class="meta">Advised by Luis Pabon @ Stanford ASL</div>
-    </div>
+    <p class="entry">
+      Statistical Uncertainty Quantification
+      <span class="meta">Advised by Luis Pabon @ Stanford ASL</span>
+    </p>
 
-    <div class="entry">
-      <div class="title">Rust Canonicalization Backend for CVXPY</div>
-      <div class="meta">Coming soon ~ 6.3k stars on GitHub, 2.2x speedup</div>
-    </div>
+    <p class="entry">
+      Rust Canonicalization Backend for CVXPY
+      <span class="meta">Coming soon ~ 6.3k stars on GitHub, 2.2x speedup</span>
+    </p>
 
     <!-- ===== Projects & Blogs ===== -->
-    <h2 class="label">Blogs and Notes</h2>
-      <div class="entry">
-        Work in progress!
-      </div>
-    <!-- <ul class="plain">
-      <li><b><a href="#">Empirical Likelihood</a></b></li>
+    <h2>Blogs and Notes</h2>
+
+    <p>
+      Work in progress!
+    </p>
+    <!-- <ul>
+      <li><a href="#">Empirical Likelihood</a></li>
     </ul> -->
-
-    <!-- ===== Reading list ===== -->
-    <!-- One <li> per item: title in <b>, then author and a few words on why. -->
-    <h2 class="label">Reading List (mostly math)</h2>
-    <ul class="plain">
-      <li><b>Algebraic Number Theory</b> by Cassels, Frohlich ~ must-read for anyone curious about ANT, covers a lot of "basics"</li>
-      <li><b>Problems from the Book</b> by Andreescu, Dospinescu ~ great list of olympiad-style problems and techniques</li>
-      <li><b>Algebra: Chapter 0</b> by Aluffi ~ this got me through Math 210A, introduces commutative algebra from a more categorical perspective</li>
-    </ul>
-
-    
+  </article>
   </main>
 
   <!-- Analytics: GoatCounter. Requires a (free) account registered with the code
