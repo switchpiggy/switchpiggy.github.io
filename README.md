@@ -11,6 +11,7 @@ Static personal site for Alan Xiao, hosted on GitHub Pages.
 | `index.html` | Landing page (intro, links, current work) |
 | `blog.html` | Writing index |
 | `reading.html` | Reading list: textbooks and articles |
+| `hartshorne_notes.pdf` | Notes on Hartshorne, written on Overleaf and linked from `index.html` and `blog.html`. To update: download the PDF from Overleaf, save it over this file under the same name, commit and push |
 | `_post-template.html` | Template for new posts. Not served: GitHub Pages skips files that start with `_` |
 | `latex/` | Unmodified copy of [LaTeX.css](https://latex.vercel.app/) v1.14.0 and its Latin Modern fonts (MIT licence). It gives the site its look; leave it as is |
 | `style.css` | The few site-specific styles, layered on top of LaTeX.css |
